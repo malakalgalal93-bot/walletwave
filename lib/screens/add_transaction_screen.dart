@@ -39,7 +39,9 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
 
     final transaction = widget.existingTransaction;
 
-    _titleController = TextEditingController(text: transaction?.title ?? '');
+    _titleController = TextEditingController(
+      text: transaction?.title ?? '',
+    );
 
     _amountController = TextEditingController(
       text: transaction?.amount.toString() ?? '',
@@ -73,9 +75,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
   }
 
   void _saveTransaction() {
-    if (!_formKey.currentState!.validate()) {
-      return;
-    }
+    if (!_formKey.currentState!.validate()) return;
 
     final newTransaction = Transaction(
       id: widget.existingTransaction?.id,
@@ -91,47 +91,35 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFF5F6F4),
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
 
+    return Scaffold(
+      backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF5F6F4),
+        backgroundColor: theme.scaffoldBackgroundColor,
+        foregroundColor: colors.primary,
         title: Text(
           isEditing ? 'Edit Transaction' : 'Add Transaction',
-          style: const TextStyle(
-            color: Color(0xFF173D35),
-            fontWeight: FontWeight.bold,
-          ),
+          style: const TextStyle(fontWeight: FontWeight.bold),
         ),
-        iconTheme: const IconThemeData(color: Color(0xFF173D35)),
         elevation: 0,
       ),
-
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
-
         child: Form(
           key: _formKey,
-
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'Transaction Title',
-                style: TextStyle(fontWeight: FontWeight.bold),
-              ),
-
+              _buildLabel('Transaction Title', colors.onSurface),
               const SizedBox(height: 8),
-
               TextFormField(
                 controller: _titleController,
-                decoration: InputDecoration(
-                  hintText: 'Enter transaction title',
-                  filled: true,
-                  fillColor: Colors.white,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
+                style: TextStyle(color: colors.onSurface),
+                decoration: _inputDecoration(
+                  'Enter transaction title',
+                  colors,
                 ),
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
@@ -143,27 +131,18 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
 
               const SizedBox(height: 20),
 
-              const Text(
-                'Amount',
-                style: TextStyle(fontWeight: FontWeight.bold),
-              ),
-
+              _buildLabel('Amount', colors.onSurface),
               const SizedBox(height: 8),
-
               TextFormField(
                 controller: _amountController,
                 keyboardType: const TextInputType.numberWithOptions(
                   decimal: true,
                 ),
-                decoration: InputDecoration(
-                  hintText: 'Enter amount',
-                  prefixText: '₹ ',
-                  filled: true,
-                  fillColor: Colors.white,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
+                style: TextStyle(color: colors.onSurface),
+                decoration: _inputDecoration(
+                  'Enter amount',
+                  colors,
+                ).copyWith(prefixText: '₹ '),
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
                     return 'Amount is required';
@@ -185,22 +164,13 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
 
               const SizedBox(height: 20),
 
-              const Text(
-                'Category',
-                style: TextStyle(fontWeight: FontWeight.bold),
-              ),
-
+              _buildLabel('Category', colors.onSurface),
               const SizedBox(height: 8),
-
               DropdownButtonFormField<String>(
                 initialValue: selectedCategory,
-                decoration: InputDecoration(
-                  filled: true,
-                  fillColor: Colors.white,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
+                dropdownColor: colors.surface,
+                style: TextStyle(color: colors.onSurface),
+                decoration: _inputDecoration('', colors),
                 items: categories.map((category) {
                   return DropdownMenuItem(
                     value: category,
@@ -218,17 +188,15 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
 
               const SizedBox(height: 20),
 
-              const Text(
-                'Transaction Type',
-                style: TextStyle(fontWeight: FontWeight.bold),
-              ),
-
+              _buildLabel('Transaction Type', colors.onSurface),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
                 title: Text(isExpense ? 'Expense' : 'Income'),
-                subtitle: const Text('Turn on for expense, off for income'),
+                subtitle: const Text(
+                  'Turn on for expense, off for income',
+                ),
                 value: isExpense,
-                activeThumbColor: const Color(0xFF173D35),
+                activeThumbColor: colors.primary,
                 onChanged: (value) {
                   setState(() {
                     isExpense = value;
@@ -238,8 +206,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
 
               const SizedBox(height: 16),
 
-              const Text('Date', style: TextStyle(fontWeight: FontWeight.bold)),
-
+              _buildLabel('Date', colors.onSurface),
               const SizedBox(height: 8),
 
               OutlinedButton.icon(
@@ -249,8 +216,9 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                   '${selectedDate.day}/${selectedDate.month}/${selectedDate.year}',
                 ),
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: const Color(0xFF173D35),
+                  foregroundColor: colors.primary,
                   minimumSize: const Size(double.infinity, 50),
+                  side: BorderSide(color: colors.outline),
                 ),
               ),
 
@@ -262,8 +230,8 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                 child: ElevatedButton(
                   onPressed: _saveTransaction,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF173D35),
-                    foregroundColor: Colors.white,
+                    backgroundColor: colors.primary,
+                    foregroundColor: colors.onPrimary,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -279,6 +247,45 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildLabel(String text, Color color) {
+    return Text(
+      text,
+      style: TextStyle(
+        color: color,
+        fontWeight: FontWeight.bold,
+      ),
+    );
+  }
+
+  InputDecoration _inputDecoration(
+    String hint,
+    ColorScheme colors,
+  ) {
+    return InputDecoration(
+      hintText: hint,
+      hintStyle: TextStyle(
+        color: colors.onSurface.withValues(alpha: 0.5),
+      ),
+      filled: true,
+      fillColor: colors.surface,
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: BorderSide(color: colors.outline),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: BorderSide(color: colors.outline),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: BorderSide(
+          color: colors.primary,
+          width: 2,
         ),
       ),
     );

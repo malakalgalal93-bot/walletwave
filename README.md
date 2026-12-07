@@ -1,84 +1,78 @@
-# WalletWave
-
+WalletWave 💰
 Personal Finance & Smart Budget Tracker built with Flutter.
+WalletWave is a personal finance application that helps users manage their income, expenses, transactions, and monthly budgets through a simple and user-friendly interface.
+Features
+Week 1 – Dashboard
+• Balance Dashboard.
+• Total Income and Expenses.
+• Transaction List.
+• Automatic Balance Calculation.
+Week 2 – Transaction Management
+• Add new transactions.
+• Edit existing transactions.
+• Delete transactions.
+• Undo deleted transactions.
+• Different colors for income and expenses.
+Week 3 – Local Database & Monthly View
+• Local data storage using Hive.
+• TransactionRepository for database operations.
+• Data persistence after closing and reopening the app.
+• Monthly transaction filtering.
+• Monthly income, expenses, and balance calculations.
+• Loading, empty, and error states.
+Week 4 – Advanced Features
+• State management using Provider and ChangeNotifier.
+• TransactionProvider with ChangeNotifierProvider.
+• Reactive UI updates using context.watch and context.read.
+• Financial insights using fl_chart pie charts.
+• Monthly budget management.
+• Budget persistence using SharedPreferences.
+• Light and Dark themes.
+• Persistent theme preferences.
+• Custom WalletWave application icon.
+• Release APK generation.
+Technologies
+• Flutter
+• Dart
+• Provider
+• ChangeNotifier
+• Hive
+• Hive Flutter
+• SharedPreferences
+• fl_chart
+• intl
+Getting Started
+• Clone the repository:
+git clone https://github.com/malakalgalal93-bot/walletwave.git 
+• Open the project folder:
+cd walletwave 
+• Install dependencies:
+flutter pub get 
+• Run the application:
+flutter run 
+Screenshots
+Week 1 – Dashboard
 
-## Features
+Week 2 – Transaction Management
 
-- Balance Dashboard
-- Total Income and Expenses
-- Transaction List
-- Income and Expenses displayed with different colors
-- Automatic balance calculation
+Week 3 – Monthly View
 
-## Technologies
+Week 4 – Advanced Features
+Financial Insights
 
-- Flutter
-- Dart
-- intl package
+Monthly Budget
 
-## Getting Started
+Dark Mode
 
-1. Clone the repository.
-2. Open the project folder.
-3. Run:
+Light Mode
 
-```bash
-flutter pub get
-flutter run
-```
-
-## Project Status
-
-Week 1 - Balance Dashboard & Transaction List.
-
-## Screenshots
-
-### Dashboard - Part 1
-![Screenshot 1](screenshot1.png)
-
-### Dashboard - Part 2
-![Screenshot 2](screenshot2.png)
-
-
-## Week 2 – Add, Edit & Delete Transactions
-
-### Dashboard
-![WalletWave Dashboard](week2_dashboard.png)
-
-### Add Transaction
-![Add Transaction](week2_add_transaction.png)
-
-### Transaction Added
-![Transaction Added](week2_transaction_added.png)
-
-## Week 3 – Local Database & Monthly View
-
-### New Features
-
-- Local data storage using Hive.
-- TransactionRepository for database operations.
-- Transactions persist after closing and reopening the app.
-- Add, edit, and delete transactions from local storage.
-- Monthly transaction filtering.
-- Monthly income, expenses, and balance calculations.
-- Loading, empty, and error states.
-- Undo deleted transactions.
-
-### Technologies
-
-- Flutter
-- Dart
-- Hive
-- Hive Flutter
-- intl
-
-### Week 3 Screenshots
-
-#### Monthly View
-![Monthly View](week3_monthly_view.png)
-
-#### Empty Month
-![Empty Month](week3_empty_month.png)
-
-#### Data Persistence
-![Data Persistence](week3_persistence.png)
+Build Release APK
+To generate the release APK:
+flutter build apk --release 
+APK output:
+build/app/outputs/flutter-apk/app-release.apk
+Project Status
+Week 1 – Week 4: Completed
+WalletWave includes transaction management, local database storage, Provider state management, financial insights, monthly budgets, and persistent light and dark themes.
+Developer
+WalletWave – Flutter Project
